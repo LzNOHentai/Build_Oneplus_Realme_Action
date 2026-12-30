@@ -726,7 +726,7 @@ jobs:
           # 默认值即本机型 17.0.1.200 原厂构建身份；如换基线可用环境变量覆盖。
           export KBUILD_BUILD_USER="${KBUILD_USER_OVERRIDE:-kleaf}"
           export KBUILD_BUILD_HOST="${KBUILD_HOST_OVERRIDE:-build-host}"
-          export KBUILD_BUILD_TIMESTAMP="${KBUILD_TS_OVERRIDE:-Fri Sep 4 10:53:44 UTC 2026}"
+          export KBUILD_BUILD_TIMESTAMP="${KBUILD_TS_OVERRIDE:-${KERNEL_TIME}}"
           # 源码树内 .version 为空会让 UTS_VERSION 变成 "#"（原厂为 "#1"），显式固定
           export KBUILD_BUILD_VERSION="1"
           echo "KBUILD_BUILD 身份: ${KBUILD_BUILD_USER}@${KBUILD_BUILD_HOST} ${KBUILD_BUILD_TIMESTAMP} #${KBUILD_BUILD_VERSION}"
