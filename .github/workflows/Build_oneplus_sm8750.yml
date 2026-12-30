@@ -722,11 +722,11 @@ jobs:
           chmod +x cc-wrapper ld-wrapper
           LD_PRELOAD=$PRELOAD_LIBS stat ./Makefile
           # 与原厂 boot 的 uname/`/proc/version` 逐字符对齐：
-          # 原厂串为 "Linux version 6.6.89-... (kleaf@build-host) (Android (11368308 ...)) #1 SMP PREEMPT Fri Sep 19 06:13:40 UTC 2025"
-          # 默认值即本机型 16.0.3.501 原厂构建身份；如换基线可用环境变量覆盖。
+          # 原厂串为 "Linux version 6.6.118-... (kleaf@build-host) (Android (11368308 ...)) #1 SMP PREEMPT Fri Sep 4 10:53:44 UTC 2026"
+          # 默认值即本机型 17.0.1.200 原厂构建身份；如换基线可用环境变量覆盖。
           export KBUILD_BUILD_USER="${KBUILD_USER_OVERRIDE:-kleaf}"
           export KBUILD_BUILD_HOST="${KBUILD_HOST_OVERRIDE:-build-host}"
-          export KBUILD_BUILD_TIMESTAMP="${KBUILD_TS_OVERRIDE:-Fri Sep 19 06:13:40 UTC 2025}"
+          export KBUILD_BUILD_TIMESTAMP="${KBUILD_TS_OVERRIDE:-Fri Sep 4 10:53:44 UTC 2026}"
           # 源码树内 .version 为空会让 UTS_VERSION 变成 "#"（原厂为 "#1"），显式固定
           export KBUILD_BUILD_VERSION="1"
           echo "KBUILD_BUILD 身份: ${KBUILD_BUILD_USER}@${KBUILD_BUILD_HOST} ${KBUILD_BUILD_TIMESTAMP} #${KBUILD_BUILD_VERSION}"
@@ -755,11 +755,11 @@ jobs:
           echo "内核真实版本：$REL" | tee -a $GITHUB_STEP_SUMMARY
 
           # 硬校验：内核子版本必须与目标设备一致，否则产物不可用（vendor 模块 vermagic/CRC 不匹配）
-          TARGET_SUBLEVEL="6.6.89"
+          TARGET_SUBLEVEL="6.6.118"
           case "$REL" in
             ${TARGET_SUBLEVEL}*) echo "[OK] 子版本匹配 ${TARGET_SUBLEVEL}" ;;
             *)
-              echo "::error::内核子版本不符：期望 ${TARGET_SUBLEVEL}*，实际 ${REL}；该产物禁止刷入，请改用 kernel_commit 指定 6.6.89 快照"
+              echo "::error::内核子版本不符：期望 ${TARGET_SUBLEVEL}*，实际 ${REL}；该产物禁止刷入，请改用 kernel_commit 指定 6.6.118 快照"
               exit 1
               ;;
           esac
