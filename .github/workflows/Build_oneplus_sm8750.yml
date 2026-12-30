@@ -722,8 +722,8 @@ jobs:
           chmod +x cc-wrapper ld-wrapper
           LD_PRELOAD=$PRELOAD_LIBS stat ./Makefile
           # 与原厂 boot 的 uname/`/proc/version` 逐字符对齐：
-          # 原厂串为 "Linux version 6.6.118-... (kleaf@build-host) (Android (11368308 ...)) #1 SMP PREEMPT Fri Sep 4 10:53:44 UTC 2026"
-          # 默认值即本机型 17.0.1.200 原厂构建身份；如换基线可用环境变量覆盖。
+          # 例如, 原厂串为 "Linux version 6.6.118-... (kleaf@build-host) (Android (11368308 ...)) #1 SMP PREEMPT Fri Sep 4 10:53:44 UTC 2026"
+          # 默认值使用前述官方构建时间即原厂构建身份；如换基线可用环境变量覆盖。
           export KBUILD_BUILD_USER="${KBUILD_USER_OVERRIDE:-kleaf}"
           export KBUILD_BUILD_HOST="${KBUILD_HOST_OVERRIDE:-build-host}"
           export KBUILD_BUILD_TIMESTAMP="${KBUILD_TS_OVERRIDE:-${KERNEL_TIME}}"
